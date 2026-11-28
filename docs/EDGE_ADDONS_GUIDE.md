@@ -4,7 +4,7 @@ This document summarizes the required assets, package checks, and Partner Center
 
 ## 1. Before You Package
 
-1. **Update GitHub URLs**: Replace `https://github.com/your-username/back-to-top-extension` in:
+1. **Verify GitHub URLs**: Confirm `https://github.com/releasing2026/Back-to-Top` is set in:
    - `chrome-extension/options.html` (header & footer links)
    - `README.md` and `README.zh-CN.md` (if referencing your live repo)
 2. **Create the `.zip` Package**:
@@ -16,11 +16,27 @@ This document summarizes the required assets, package checks, and Partner Center
 
 ## 2. Store Listing Assets Required by Partner Center
 
-- **Store Logo (300×300 PNG)** and **128×128 PNG** (`chrome-extension/icons/icon128.png` is included; export a 300×300 version when uploading in Partner Center).
+- **Store Logo (300×300 PNG)**: Ready at `docs/store-assets/logo300.png`
+- **128×128 PNG Icon**: Ready at `chrome-extension/icons/icon128.png`
 - **Screenshots (1280×800 or 640×400 PNG/JPG)**:
   1. Screenshot of a webpage showing the floating button in the bottom-right corner.
   2. Screenshot of `options.html` showing customization controls and live preview.
 - **Category**: `Productivity` (or `Accessibility`).
+- **Search terms (5 terms)**:
+  `back to top`, `scroll to top`, `return to top`, `smooth scroll`, `返回顶部`
+
+### English Store Description
+
+```text
+Back to Top is a lightweight, privacy-focused browser extension that adds a clean floating button to the bottom-right corner of any webpage as soon as you scroll down past a configurable threshold. With a single click, it smoothly scrolls the page right back to the top while respecting your system's reduced-motion preferences.
+
+Key Features:
+- Smart Scroll Trigger: Automatically fades in when scrolling down and stays hidden when you are already at the top of the page.
+- Smooth Scrolling: Effortlessly glides back to the top using native smooth scrolling without jarring jumps.
+- Built-In Customization & Live Preview: Open the extension Options page to customize button size, corner offsets, colors, presets, icon style, opacity, hover lift, and scroll threshold with instant real-time preview and cross-tab sync.
+- Bilingual Options UI: Supports English and Simplified Chinese.
+- Lightweight, Ad-Free & Private: Zero ads, zero tracking, zero analytics, and no external network requests. Only browser storage permission is used to remember your visual preferences.
+```
 
 ## 3. Permission Justification (Certification Notes)
 
@@ -33,4 +49,4 @@ Microsoft Edge Add-ons reviewers require clear explanations when requesting `sto
 
 ## 4. Privacy Policy URL
 
-Host this repository publicly on GitHub and provide the raw or blob URL to `PRIVACY.md` (e.g., `https://github.com/your-username/back-to-top-extension/blob/main/PRIVACY.md`) in the Partner Center **Properties** step.
+Host this repository publicly on GitHub and provide the raw or blob URL to `PRIVACY.md` (e.g., `https://github.com/releasing2026/Back-to-Top/blob/main/PRIVACY.md`) in the Partner Center **Properties** step.

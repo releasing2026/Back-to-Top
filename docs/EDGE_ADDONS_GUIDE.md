@@ -36,6 +36,9 @@ Key Features:
 - Built-In Customization & Live Preview: Open the extension Options page to customize button size, corner offsets, colors, presets, icon style, opacity, hover lift, and scroll threshold with instant real-time preview and cross-tab sync.
 - Bilingual Options UI: Supports English and Simplified Chinese.
 - Lightweight, Ad-Free & Private: Zero ads, zero tracking, zero analytics, and no external network requests. Only browser storage permission is used to remember your visual preferences.
+
+GitHub Repo: https://github.com/releasing2026/Back-to-Top
+Release notes: https://github.com/releasing2026/Back-to-Top/releases
 ```
 
 ## 3. Permission Justification (Certification Notes)

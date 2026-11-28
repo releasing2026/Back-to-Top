@@ -1,0 +1,62 @@
+/* 右下角全局返回顶部浮动按钮 / Global bottom-right Back to Top floating button */
+.back-to-top {
+    position: fixed;
+    bottom: var(--btt-bottom, 30px);
+    right: var(--btt-right, 30px);
+    width: var(--btt-size, 44px);
+    height: var(--btt-size, 44px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--btt-font-size, 20px);
+    z-index: var(--btt-z-index, 1040);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.2s ease;
+
+    /* 跨站防样式污染与视觉外观 / Cross-site style isolation & appearance */
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    border: 1px solid var(--btt-border, rgba(255, 255, 255, 0.14));
+    background-color: var(--btt-bg, #0f172a);
+    color: var(--btt-color, #ffffff);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    -webkit-appearance: none;
+    appearance: none;
+    backdrop-filter: var(--btt-blur, blur(8px));
+    -webkit-backdrop-filter: var(--btt-blur, blur(8px));
+}
+
+.back-to-top.show {
+    opacity: var(--btt-opacity, 0.85);
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    opacity: 1;
+    transform: translateY(var(--btt-hover-lift, -4px));
+}
+
+.back-to-top:active {
+    transform: translateY(0) scale(0.96);
+}
+
+.back-to-top:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .back-to-top {
+        transition: opacity 0.15s ease, visibility 0.15s ease;
+    }
+    .back-to-top:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Back to Top — Extension Options</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <span class="brand">Back to Top</span>
+
+        <div class="topbar-actions">
+          <a
+            id="github-link"
+            class="github-link"
+            href="https://github.com/your-username/back-to-top-extension"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+              />
+            </svg>
+            <span data-i18n="navGithub">GitHub</span>
+          </a>
+
+          <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" id="lang-en" class="lang-btn active">EN</button>
+            <button type="button" id="lang-zh" class="lang-btn">中文</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="page-head">
+        <div>
+          <p class="meta-line" data-i18n="metaSubtitle">
+            Extension Settings · Syncs automatically across open tabs
+          </p>
+          <h1 class="page-title" data-i18n="pageTitle">
+            Customize Floating Button
+          </h1>
+        </div>
+
+        <div class="status-actions">
+          <span id="save-status" class="save-status" aria-live="polite"></span>
+          <button type="button" id="reset-btn" class="btn-secondary" data-i18n="resetBtn">
+            Reset Defaults
+          </button>
+        </div>
+      </div>
+
+      <div class="workbench">
+        <!-- Left Column: Controls -->
+        <aside class="panel config-panel">
+          <div class="panel-header">
+            <h2 class="panel-title" data-i18n="configHeading">Appearance &amp; Behavior</h2>
+            <p class="panel-desc" data-i18n="configDesc">
+              Changes apply immediately to the preview and all open browser tabs.
+            </p>
+          </div>
+
+          <div class="panel-sections">
+            <!-- Icon Style -->
+            <section class="section">
+              <span class="field-label" data-i18n="iconStyleLabel">Icon Style</span>
+              <div class="segmented-grid" id="icon-options">
+                <button type="button" class="seg-btn" data-icon="chevron" data-i18n="iconChevron">
+                  Chevron
+                </button>
+                <button type="button" class="seg-btn" data-icon="arrow" data-i18n="iconArrow">
+                  Arrow
+                </button>
+                <button type="button" class="seg-btn" data-icon="top-line" data-i18n="iconTopLine">
+                  Top Line
+                </button>
+                <button type="button" class="seg-btn" data-icon="triangle" data-i18n="iconTriangle">
+                  Triangle
+                </button>
+              </div>
+            </section>
+
+            <!-- Presets & Colors -->
+            <section class="section">
+              <span class="field-label" data-i18n="presetsLabel">Color Presets</span>
+              <div class="preset-grid" id="preset-grid">
+                <button type="button" class="preset-btn" data-preset="obsidian">
+                  <span class="swatch" style="background:#0f172a"></span>
+                  <span data-i18n="presetObsidian">Obsidian</span>
+                </button>
+                <button type="button" class="preset-btn" data-preset="frost">
+                  <span class="swatch" style="background:#ffffff"></span>
+                  <span data-i18n="presetFrost">Frost</span>
+                </button>
+                <button type="button" class="preset-btn" data-preset="cobalt">
+                  <span class="swatch" style="background:#2563eb"></span>
+                  <span data-i18n="presetCobalt">Cobalt</span>
+                </button>
+                <button type="button" class="preset-btn" data-preset="graphite">
+                  <span class="swatch" style="background:#27272a"></span>
+                  <span data-i18n="presetGraphite">Graphite</span>
+                </button>
+              </div>
+
+              <div class="two-col">
+                <div>
+                  <label class="field-label" for="bg-color-text" data-i18n="bgColorLabel">
+                    Background
+                  </label>
+                  <div class="color-row">
+                    <input type="color" id="bg-color-picker" class="color-picker" aria-label="Background color" />
+                    <input type="text" id="bg-color-text" class="text-input mono" />
+                  </div>
+                </div>
+                <div>
+                  <label class="field-label" for="fg-color-text" data-i18n="fgColorLabel">
+                    Icon Color
+                  </label>
+                  <div class="color-row">
+                    <input type="color" id="fg-color-picker" class="color-picker" aria-label="Icon color" />
+                    <input type="text" id="fg-color-text" class="text-input mono" />
+                  </div>
+                </div>
+              </div>
+
+              <label class="checkbox-row">
+                <span data-i18n="blurLabel">Enable backdrop blur (frosted glass)</span>
+                <input type="checkbox" id="use-blur" />
+              </label>
+            </section>
+
+            <!-- Geometry & Offset -->
+            <section class="section">
+              <div class="range-header">
+                <label class="field-label" for="size-range" data-i18n="sizeLabel">Button Size</label>
+                <span class="mono-val" id="size-val">44 px</span>
+              </div>
+              <input type="range" id="size-range" min="36" max="60" step="2" />
+
+              <div class="two-col">
+                <div>
+                  <div class="range-header">
+                    <label class="field-label" for="bottom-range" data-i18n="bottomLabel">Bottom</label>
+                    <span class="mono-val" id="bottom-val">30px</span>
+                  </div>
+                  <input type="range" id="bottom-range" min="12" max="64" step="2" />
+                </div>
+                <div>
+                  <div class="range-header">
+                    <label class="field-label" for="right-range" data-i18n="rightLabel">Right</label>
+                    <span class="mono-val" id="right-val">30px</span>
+                  </div>
+                  <input type="range" id="right-range" min="12" max="64" step="2" />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div>
+                  <label class="field-label" for="font-size-input" data-i18n="fontSizeLabel">
+                    Icon Size (px)
+                  </label>
+                  <input type="number" id="font-size-input" min="14" max="32" class="text-input mono" />
+                </div>
+                <div>
+                  <label class="field-label" for="z-index-input" data-i18n="zIndexLabel">
+                    z-index
+                  </label>
+                  <input type="number" id="z-index-input" min="10" max="2147483647" class="text-input mono" />
+                </div>
+              </div>
+            </section>
+
+            <!-- Scroll & Animation -->
+            <section class="section">
+              <div class="range-header">
+                <label class="field-label" for="threshold-range" data-i18n="thresholdLabel">
+                  Scroll Show Threshold
+                </label>
+                <span class="mono-val" id="threshold-val">240 px</span>
+              </div>
+              <input type="range" id="threshold-range" min="60" max="600" step="20" />
+
+              <div class="two-col">
+                <div>
+                  <div class="range-header">
+                    <label class="field-label" for="opacity-range" data-i18n="opacityLabel">Opacity</label>
+                    <span class="mono-val" id="opacity-val">0.85</span>
+                  </div>
+                  <input type="range" id="opacity-range" min="0.4" max="1" step="0.05" />
+                </div>
+                <div>
+                  <div class="range-header">
+                    <label class="field-label" for="lift-range" data-i18n="liftLabel">Hover Lift</label>
+                    <span class="mono-val" id="lift-val">-4px</span>
+                  </div>
+                  <input type="range" id="lift-range" min="0" max="10" step="1" />
+                </div>
+              </div>
+
+              <label class="checkbox-row">
+                <span data-i18n="smoothScrollLabel">Smooth scroll animation</span>
+                <input type="checkbox" id="smooth-scroll" />
+              </label>
+            </section>
+          </div>
+        </aside>
+
+        <!-- Right Column: Live Preview & CSS Output -->
+        <section class="stage">
+          <div class="panel preview-panel">
+            <div class="browser-bar">
+              <div class="browser-url">
+                <span class="mono" data-i18n="previewTitle">Live Interactive Preview</span>
+              </div>
+
+              <div class="browser-controls">
+                <div class="theme-switch" role="group" aria-label="Preview page theme">
+                  <button type="button" id="theme-light" class="theme-btn active" data-i18n="themeLight">
+                    Light Page
+                  </button>
+                  <button type="button" id="theme-dark" class="theme-btn" data-i18n="themeDark">
+                    Dark Page
+                  </button>
+                </div>
+
+                <button type="button" id="scroll-bottom-btn" class="btn-secondary small" data-i18n="scrollBottomBtn">
+                  Scroll to Bottom
+                </button>
+              </div>
+            </div>
+
+            <div class="telemetry-bar">
+              <div>
+                <span data-i18n="scrollReadoutPrefix">Scroll offset:</span>
+                <strong id="scroll-y-readout" class="mono">0 px</strong>
+                <span class="sep">·</span>
+                <span data-i18n="thresholdPrefix">Threshold:</span>
+                <span id="threshold-readout" class="mono">240 px</span>
+              </div>
+              <div>
+                <span data-i18n="statePrefix">Button:</span>
+                <strong id="button-state-readout" class="state-hidden">Hidden</strong>
+              </div>
+            </div>
+
+            <div class="preview-wrapper">
+              <div id="preview-scroller" class="preview-scroller">
+                <article class="preview-article">
+                  <p class="preview-kicker" data-i18n="previewKicker">
+                    Interactive Sandbox · Scroll down to test the floating button
+                  </p>
+                  <h2 data-i18n="previewH1">
+                    Smooth Return to Top on Any Website
+                  </h2>
+                  <p data-i18n="previewP1">
+                    Scroll inside this preview viewport or click "Scroll to Bottom" above. Once the scroll offset crosses your configured threshold, the floating button fades in at the bottom-right corner using your custom dimensions, colors, and hover animation.
+                  </p>
+                  <div class="preview-callout">
+                    <h3 data-i18n="previewBoxTitle">How it behaves in your browser</h3>
+                    <ul>
+                      <li data-i18n="previewLi1">Passive scroll listeners throttled via requestAnimationFrame keep scrolling smooth.</li>
+                      <li data-i18n="previewLi2">Settings saved here sync across Chrome &amp; Edge tabs instantly via chrome.storage.sync.</li>
+                      <li data-i18n="previewLi3">Respects prefers-reduced-motion accessibility preferences automatically.</li>
+                    </ul>
+                  </div>
+                  <h3 data-i18n="previewH2a">01. Real-Time Style Isolation</h3>
+                  <p data-i18n="previewP2">
+                    Explicit box-sizing, circular radius, and appearance resets prevent third-party website stylesheets from distorting the button shape or alignment across blogs, documentation, and web apps.
+                  </p>
+                  <h3 data-i18n="previewH2b">02. Hover Elevation &amp; Opacity</h3>
+                  <p data-i18n="previewP3">
+                    At rest, the button stays subtly translucent so reading remains unobstructed. Hovering brings opacity to 1.0 and lifts the button smoothly upward by your configured offset.
+                  </p>
+                  <h3 data-i18n="previewH2c">03. Scroll Position Detection</h3>
+                  <p data-i18n="previewP4">
+                    Different websites attach their primary scroll container to either documentElement or body. Reading window.scrollY alongside both fallback properties ensures reliable triggering on news portals, wikis, and single-page applications.
+                  </p>
+                  <pre class="preview-snippet">const getScrollTop = () =&gt;
+  window.scrollY ||
+  document.documentElement.scrollTop ||
+  (document.body ? document.body.scrollTop : 0) ||
+  0;</pre>
+                  <h3 data-i18n="previewH2d">04. Zero-Bloat Manifest V3 Architecture</h3>
+                  <p data-i18n="previewP5">
+                    Only the storage permission is requested to synchronize your preferred diameter, offsets, colors, and scroll threshold across Chrome and Microsoft Edge. No background telemetry, cookies, or external network requests are ever made.
+                  </p>
+                  <h3 data-i18n="previewH2e">05. Smooth Keyboard &amp; Pointer Accessibility</h3>
+                  <p data-i18n="previewP6">
+                    The injected control uses a native button element with an accessible label, focus-visible ring, and automatic support for reduced-motion preferences so returning to the top feels natural for every visitor.
+                  </p>
+                  <h3 data-i18n="previewH2f">06. Bottom of Preview Page</h3>
+                  <p data-i18n="previewP7">
+                    You have reached the bottom of the sample article. Hover over the floating button in the bottom-right corner and click it to test returning smoothly to the top.
+                  </p>
+                </article>
+              </div>
+
+              <button
+                type="button"
+                id="preview-btt-btn"
+                class="preview-btt-btn"
+                aria-label="Back to top"
+                title="Back to top"
+              ></button>
+            </div>
+          </div>
+
+          <div class="panel css-panel">
+            <div class="css-header">
+              <span class="panel-title" data-i18n="generatedCssTitle">Generated Reference CSS</span>
+              <button type="button" id="copy-css-btn" class="btn-secondary small" data-i18n="copyCssBtn">
+                Copy CSS
+              </button>
+            </div>
+            <pre id="css-code-output" class="css-code"></pre>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span data-i18n="footerLeft">Back to Top Extension · Local &amp; Sync Storage Only</span>
+        <a
+          href="https://github.com/your-username/back-to-top-extension"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+          data-i18n="footerGithub"
+        >
+          View Source on GitHub
+        </a>
+      </div>
+    </footer>
+
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Back to Top — Floating Scroll Button",
+    "description": "Extension name shown in browser and store listings"
+  },
+  "extDescription": {
+    "message": "Displays a sleek floating Back to Top button in the bottom-right corner when scrolling any website, with one-click smooth scrolling and customizable styles.",
+    "description": "Extension description shown in browser and store listings"
+  }
+}

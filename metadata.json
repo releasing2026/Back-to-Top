@@ -1,0 +1,6 @@
+{
+  "name": "BackToTop Studio",
+  "description": "Chrome 返回顶部悬浮按钮扩展程序生成器与实时测试工作台",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
